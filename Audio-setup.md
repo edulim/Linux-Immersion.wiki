@@ -9,4 +9,4 @@ Pulseaudio is considered more beginner friendly, because it comes with a GUI con
 
 If you don't have the sound system you'd like to have, you may install the desired one with you package manager.
 
-For MIA, besides playing audio from video streams, audio files, etc, we want to record the audio played by the computer to add to Anki cards and we also want to record our voice while shadowing.
+For MIA, besides playing audio from video streams, audio files, etc, we want to record the audio played by the computer and add it to Anki cards, as well as record our voice while shadowing.
