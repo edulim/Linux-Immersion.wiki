@@ -95,10 +95,12 @@ for configuring ALSA. If I were using a TV as my monitor it'd probably be plugge
 to the HDMI port, so the card used would be different.
 
 In order to configure ALSA we need to edit the file ``~/.asoundrc`` (you may
-need to create it).  There's a sample file in the ``AUDIO`` directory of this
+need to create it).  There's a sample file in the AUDIO_ directory of this
 repository so you can copy it to your home directory. The file might look a bit
 intimidating, but is consists basically of Pulse-code modulation (PCM) devices
 that abstract the real sound card and the virtual loopback devices. 
+
+.. _AUDIO: https://github.com/edulim/Linux-MIA/tree/master/AUDIO
 
 That file creates a binding between the playback at the sound card (``hw:SB,0``)
 and the input end of the loopback device (``hw:Loopback,1,0``). **Don't forget
@@ -139,6 +141,12 @@ which shows an output similar to ``aplay -l``.
 Then you can record with::
 
     $ arecord -f cd -D default test.wav
+
+or
+
+::
+
+    $ ffmpeg -f alsa -i default test.wav
 
 For more information about the file ``~/.asoundrc`` look at:
 
