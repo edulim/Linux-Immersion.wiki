@@ -1,6 +1,6 @@
 For MIA, besides playing audio from video streams, audio files, etc, we want to
-record the audio played by the computer and add it to Anki cards, as well as
-record our voice while shadowing. This wiki introduces the basics of the Linux
+be able to record the audio played by the computer and add it to Anki cards, as well as
+recording our voice while shadowing. This wiki introduces the basics of the Linux
 sound system and how to setup everything you need in order to start recording
 audio.
 
@@ -13,7 +13,7 @@ installed. There are 2 options to choose from: ALSA or OSS.
     2. Open Sound System (OSS)
 
 All Linux distributions should come with ALSA as it's a kernel component, so
-there's need to install anything and  you may play any sound without prior
+there's no need to install anything and you should be able to play any sound without prior
 configuration. However, the default ALSA configuration doesn't allow recording
 playback sound, which is necessary for getting audio that we're going to use on
 Anki cards.
@@ -28,6 +28,8 @@ it in order to use it.
 
 Setting up ALSA
 ====================
+
+If you have only ALSA without Pulseaudio or JACK, follow these instructions. 
 
 The idea is simple: first we duplicate the outcoming signal that would be played
 by our sound card through speakers/headphones, send a copy to a loopback device
@@ -46,16 +48,12 @@ across rebooting).
 
 You can add a line with ``snd_aloop`` to the file at
 ``/etc/modules-load.d/modules.conf`` or ``/etc/modules`` to make it persistent
-across rebooting.::
+across rebooting.
+::
 
     # echo 'snd_aloop' >> /etc/modules
 
-Now we can check that we have 1 card with 2 loopback devices and 8 subdevices
-each using the commmand ``aplay -l``.
-
-Here's a sample output from my computer.
-
-::
+Now run the commmand ``aplay -l`` to get a list of playback devices. Here's a sample output from my computer::
 
         **** List of PLAYBACK Hardware Devices ****
         card 0: Loopback [Loopback], device 0: Loopback PCM [Loopback PCM]
@@ -92,18 +90,19 @@ The format is ``card X: NAME [FULLNAME], device Y: description`` As can be seen,
 I have 3 cards. The card I use for playback with my headphone is card 1 (aka
 "SB"). It's a good idea to take note of your card's name, as it'll be needed
 for configuring ALSA. If I were using a TV as my monitor it'd probably be plugged
-to the HDMI port, so the card used would be different.
+to the HDMI port, so the card used would be different. I also have 1 card with 2 
+loopback devices and 8 subdevices, because I loaded the ``snd_aloop`` kernel module.
 
 In order to configure ALSA we need to edit the file ``~/.asoundrc`` (you may
 need to create it).  There's a sample file in the AUDIO_ directory of this
 repository so you can copy it to your home directory. The file might look a bit
 intimidating, but is consists basically of Pulse-code modulation (PCM) devices
-that abstract the real sound card and the virtual loopback devices. 
+that abstract the physical sound card and the virtual loopback devices. 
 
 .. _AUDIO: https://github.com/edulim/Linux-MIA/tree/master/AUDIO
 
-That file creates a binding between the playback at the sound card (``hw:0,0``)
-and the input end of the loopback device (``hw:Loopback,1,0``). **Don't forget
+Essentially, that file creates a binding between the playback at the sound card (``hw:0,0``)
+and the input end of the loopback device (``hw:Loopback,1,0``). **You need
 to change** ``hw:0,0`` **with your actual card name** (``hw:SB,0`` in my case). You may also need to edit the sample rate from 44800Hz to 44100Hz depending on how your system responds.
 
 If everything went well, you should be able to type
@@ -119,11 +118,47 @@ or
 
 and start recording audio from your computer.
 
-It's possible to make a script with those commands, and you can find one called ``record`` in the repository. That script works just like ShareX on Windows for recording playback audio, so you can paste the resulting file to Anki with ``Ctrl + v`` at the Card Editor window or ``Ctrl + Shift + v`` at the Card Exporter window with the MIA Dictionary addon. The script is made so that it finishes recording upon second cal, so I like to make a custom keybinding with sxhkd_. that way so I press the same key combination to start and pause
+It's possible to make a script with those commands, and you can find one called ``record`` in the repository. That script works just like ShareX on Windows for recording playback audio, so you can paste the resulting file to Anki with ``Ctrl + v`` at the Card Editor window or ``Ctrl + Shift + v`` at the Card Exporter window with the MIA Dictionary addon. The script is made so that it finishes recording upon second cal, so I like to make a custom keybinding with sxhkd_. that way so I press the same key combination to start and stop.
 
 .. _sxhkd: https://github.com/baskerville/sxhkd
 
-In case you want to record audio from you microphone for shadowing exercises you'd have to edit ``~/.asoundrc`` with the correct card for your microphone. So check the part that says::
+In case you want to record audio from you microphone for shadowing exercises you'd have to edit ``~/.asoundrc`` with the correct card for your microphone. Input devices may be listed with the command::
+
+    $ arecord -l
+
+which shows an output similar to ``aplay -l``.
+
+```
+	**** List of CAPTURE Hardware Devices ****
+	card 0: Loopback [Loopback], device 0: Loopback PCM [Loopback PCM]
+	  Subdevices: 8/8
+	  Subdevice #0: subdevice #0
+	  Subdevice #1: subdevice #1
+	  Subdevice #2: subdevice #2
+	  Subdevice #3: subdevice #3
+	  Subdevice #4: subdevice #4
+	  Subdevice #5: subdevice #5
+	  Subdevice #6: subdevice #6
+	  Subdevice #7: subdevice #7
+	card 0: Loopback [Loopback], device 1: Loopback PCM [Loopback PCM]
+	  Subdevices: 8/8
+	  Subdevice #0: subdevice #0
+	  Subdevice #1: subdevice #1
+	  Subdevice #2: subdevice #2
+	  Subdevice #3: subdevice #3
+	  Subdevice #4: subdevice #4
+	  Subdevice #5: subdevice #5
+	  Subdevice #6: subdevice #6
+	  Subdevice #7: subdevice #7
+	card 1: SB [HDA ATI SB], device 0: ALC887-VD Analog [ALC887-VD Analog]
+	  Subdevices: 1/1
+	  Subdevice #0: subdevice #0
+	card 1: SB [HDA ATI SB], device 2: ALC887-VD Alt Analog [ALC887-VD Alt Analog]
+	  Subdevices: 1/1
+	  Subdevice #0: subdevice #0
+```
+
+So in the `.asoundrc` file check the part that says::
 
     pcm.!default {
       type asym
@@ -131,13 +166,9 @@ In case you want to record audio from you microphone for shadowing exercises you
       capture.pcm "hw:0,0"
     }
 
-and change ``capture.pcm "hw:0,0"`` to match your input device's card. Input devices may be listed with the command::
+and change ``capture.pcm "hw:0,0"`` to match your microphone's card, ``hw:SB,0`` in my case. 
 
-    $ arecord -l
-
-which shows an output similar to ``aplay -l``.
-
-Then you can record with::
+Then you can recordusing your microphone with::
 
     $ arecord -f cd -D default test.wav
 
