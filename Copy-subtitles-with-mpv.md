@@ -21,3 +21,4 @@ Quick explanation:
 Now, combined with [`record`](https://github.com/edulim/Linux-MIA/tree/master/AUDIO) and [`printscreen`](https://github.com/edulim/Linux-MIA/tree/master/PICTURE), it's possible to extract audio, picture and text very quickly.
 
 <img src="https://github.com/edulim/Linux-MIA/blob/master/copy_mpv.gif" width="80%">
+![Copy subs with mpv](https://github.com/edulim/Linux-MIA/blob/master/copy_mpv.gif)
