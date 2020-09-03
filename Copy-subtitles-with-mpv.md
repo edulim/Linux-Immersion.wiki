@@ -19,3 +19,4 @@ Quick explanation:
 * `notify-send` makes a notification pop-up if there is a notification daemon running and we managed to copy successfuly
 
 Now, combined with [`record`](https://github.com/edulim/Linux-MIA/tree/master/AUDIO) and [`printscreen`](https://github.com/edulim/Linux-MIA/tree/master/PICTURE), it's possible to extract audio, picture and text very quickly.
+<img src="https://github.com/edulim/Linux-MIA/blob/master/copy_mpv.gif" width="80%">
