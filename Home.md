@@ -1,3 +1,3 @@
-Welcome to the Linux-MIA wiki!
+Welcome to the Linux-Immersion wiki!
 
-Here you'll find information on how to setup your Linux PC to better fit a typical Mass Immersion Approach workflow.
+Here you'll find information on how to setup your Linux computer to better fit a typical workflow during immersion.
