@@ -1,4 +1,6 @@
-Custom keybindings are necessary if you want the best workflow possible for SRS card creation. Running the your scripts within few keypresses is what makes them so convenient and productive.
+Custom keybindings are necessary if you want the best workflow possible for SRS card creation. Running your scripts with a few keypresses is what makes them so convenient and productive.
+
+In other to map certain key combinations to the execution of scripts, one may use different methods at their disposal, such as the interface provided by the desktop environment, the window manager or a specific application for that purpose, called hotkey daemon.
 
 # Desktop Environment
 
