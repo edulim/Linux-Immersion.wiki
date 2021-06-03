@@ -189,7 +189,7 @@ For more information about the file ``~/.asoundrc`` look at:
 Setting up Pulseaudio
 =====================
 
-Pulseaudio requires less prior configuration as the ``pulseaudio`` package provides the tool ``parec`` that is used to record audio from input or output channels. In order to use it, it's necessary to know the device that is responsible for sending the audio stream to you speakers.
+Pulseaudio doesn't require creating a configuration file like ``.asoundrc`` as the ``pulseaudio`` package provides the tool ``parec`` that is used to record audio from input or output channels. In order to use it, it's necessary to know the device that is responsible for sending the audio stream to you speakers.
 
 Start by listing the available devices with::
 
@@ -232,6 +232,7 @@ If I wanted to record audio from my microphone, I'd change the device (``-d``) o
 or
 
 ::
+
     $ parec --file-format=oga -d 1 test.ogg
 
 
