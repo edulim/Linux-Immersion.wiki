@@ -187,10 +187,48 @@ For more information about the file ``~/.asoundrc`` look at:
 Setting up Pulseaudio
 =====================
 
-The package ´pulseaudio´ needs to be installed in order to record the sound from applications. That packages provides the tool ´parec´ that is used to record audio from input or output channels.
+Pulseaudio requires less prior configuration as the ``pulseaudio`` package provides the tool ``parec`` that is used to record audio from input or output channels. In order to use it, it's necessary to know the device that is responsible for sending the audio stream to you speakers.
 
 Start by listing the available devices with::
 
     $ pactl list short sources
 
-That should display a few devices indexed by a number.
+That should display a few devices indexed by a number. The following is a sample output from my computer.
+
+```
+0	alsa_output.pci-0000_01_00.1.hdmi-stereo.monitor	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED
+1	alsa_output.pci-0000_00_14.2.analog-stereo.monitor	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED
+2	alsa_input.pci-0000_00_14.2.analog-stereo	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED
+3	alsa_output.platform-snd_aloop.0.analog-stereo.monitor	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED
+4	alsa_input.platform-snd_aloop.0.analog-stereo	module-alsa-card.c	s16le 2ch 44100Hz	SUSPENDED
+
+```
+
+There are two types of devices listed: input and output devices. In order to record the same audio that is played to the speakers, you should pick an output device, which is a device like 0, 1 or 3 from the listing above. In my case, I am using the analog connection, so I picked 1, ``alsa_output.pci-0000_00_14.2.analog-stereo.monitor``.
+
+Following that example, I can record audio played by your computer with::
+
+
+    $ parec --file-format=wav -d alsa_output.pci-0000_00_14.2.analog-stereo.monitor test.wav
+
+or
+
+::
+
+    $ parec --file-format=oga -d 1 test.ogg
+
+If I wanted to record audio from my microphone, I'd change the device (``-d``) option to 2 or ``alsa_input.pci-0000_00_14.2.analog-stereo``.::
+
+    $ parec --file-format=wav -d alsa_input.pci-0000_00_14.2.analog-stereo test.wav
+
+or
+
+::
+    $ parec --file-format=oga -d 1 test.ogg
+
+
+Calling::
+
+    parec --list-file-formats
+
+should list all available formats.
