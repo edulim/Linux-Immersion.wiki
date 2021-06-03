@@ -211,7 +211,7 @@ There are two types of devices listed: input and output devices. In order to rec
 Following that example, I can record audio played by my computer with::
 
 
-    $ parec --file-format=wav -d alsa_output.pci-0000_00_14.2.analog-stereo.monitor test.wav
+    $ parec --file-format=ogg -d alsa_output.pci-0000_00_14.2.analog-stereo.monitor test.ogg
 
 or
 
@@ -227,7 +227,7 @@ or with ffmpeg
 
 If I wanted to record audio from my microphone, I'd change the device (``-d``) option to 2 or ``alsa_input.pci-0000_00_14.2.analog-stereo``.::
 
-    $ parec --file-format=wav -d alsa_input.pci-0000_00_14.2.analog-stereo test.wav
+    $ parec --file-format=oga -d alsa_input.pci-0000_00_14.2.analog-stereo test.ogg
 
 or
 
