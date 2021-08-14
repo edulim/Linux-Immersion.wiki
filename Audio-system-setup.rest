@@ -1,6 +1,6 @@
 Besides playing audio from video streams, audio files, etc, we want to
 be able to record the audio played by the computer and add it to Anki flashcards, as well as
-to be able to record our voice while shadowing. This wiki introduces the basics of the Linux
+record our voice while shadowing. This wiki introduces the basics of the Linux
 sound system and how to setup everything you need in order to start recording
 audio.
 
@@ -34,7 +34,7 @@ If you have only ALSA *without* Pulseaudio or JACK, follow these instructions.
 The idea is simple: first we duplicate the outcoming signal that would be played
 by our sound card through speakers/headphones, send a copy to a loopback device
 as input and the the other signal to our sound card as output. A loopback device
-output end is connect to its input end, so we can listen to that loopback
+output end is connected to its input end, so we can listen to that loopback
 device's output end and capture the signal at the same time our speakers play
 it.
 
@@ -86,7 +86,7 @@ Now run the commmand ``aplay -l`` to get a list of playback devices. Here's a sa
           Subdevices: 1/1
           Subdevice #0: subdevice #0
 
-The format is ``card X: NAME [FULLNAME], device Y: description`` As can be seen,
+The format is ``card X: NAME [FULLNAME], device Y: description`` As you can see,
 I have 3 cards. The card I use for playback with my headphone is card 1 (aka
 "SB"). It's a good idea to take note of your card's name, as it'll be needed
 for configuring ALSA. If I were using a TV as my monitor it'd probably be plugged
@@ -118,7 +118,7 @@ or
 
 and start recording audio from your computer.
 
-It's possible to make a script with those commands, and you can find one called ``record`` in the repository. That script works just like ShareX on Windows for recording playback audio, so you can paste the resulting file to Anki with ``Ctrl + v`` at the Card Editor window or ``Ctrl + Shift + v`` at the Card Exporter window with the MIA Dictionary addon. The script is made so that it finishes recording upon second cal, so I like to make a custom keybinding with sxhkd_. that way so I press the same key combination to start and stop.
+It's possible to make a script with those commands, and you can find one called ``record`` in the repository. That script works just like ShareX on Windows for recording playback audio, so you can paste the resulting file to Anki with ``Ctrl + v`` at the Card Editor window or ``Ctrl + Shift + v`` at the Card Exporter window with the MIA Dictionary addon. The script is made so that it finishes recording upon second call, so I like to make a custom keybinding with sxhkd_. That way I can press the same key combination to start and stop.
 
 .. _sxhkd: https://github.com/baskerville/sxhkd
 
@@ -158,7 +158,7 @@ which shows an output similar to ``aplay -l``.
 	  Subdevice #0: subdevice #0
 ```
 
-So in the `.asoundrc` file check the part that says::
+So in the `.asoundrc` file go to the part that says::
 
     pcm.!default {
       type asym
@@ -206,7 +206,7 @@ That should display a few devices indexed by a number. The following is a sample
 
 ```
 
-There are two types of devices listed: input and output devices. In order to record the same audio that is played to the speakers, you should pick an output device, which is a device like 0, 1 or 3 from the listing above. In my case, I am using the analog connection, so I picked 1, ``alsa_output.pci-0000_00_14.2.analog-stereo.monitor``.
+There are two types of devices listed: input and output devices. In order to record the same audio that is played by the speakers, you should pick an output device, which is a device like 0, 1 or 3 from the listing above. In my case, I am using the analog connection, so I picked 1, ``alsa_output.pci-0000_00_14.2.analog-stereo.monitor``.
 
 Following that example, I can record audio played by my computer with::
 
